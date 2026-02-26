@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Namorada ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  padding-bottom: 120px; /* espaço para spotify */
+}
+
+.container {
+  margin-top: 120px;
+}
+
+h1 { font-size: 42px; }
+p { font-size: 20px; }
+
+button {
+  margin-top: 20px;
+  background-color: white;
+  color: #ff4b5c;
+  border: none;
+  padding: 15px 35px;
+  font-size: 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  animation: pulse 1.2s infinite;
+  transition: 0.2s;
+}
+
+button:hover { transform: scale(1.08); }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.heart {
+  position: absolute;
+  top: -30px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Oi meu amor ❤️</h1>
+  <p>Você é a melhor coisa que aconteceu na minha vida!</p>
+  <button onclick="mensagem()">Clique aqui 💌</button>
+</div>
+
+
+<div style="position:fixed; bottom:0; left:0; width:100%; display:flex; justify-content:center; background:rgba(255,255,255,0.2); backdrop-filter:blur(10px); padding:10px 0;">
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/3YQvZNmRc2y1hgdvustkce"
+    width="90%" 
+    height="80" 
+    frameBorder="0" 
+    allowfullscreen="" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
+
+<script>
+function mensagem() {
+  var audio = document.getElementById("musica");
+  if (audio) {
+    audio.play().catch(() => {});
+  }
+  alert("Eu te amo mais do que tudo! 💖");
+}
+
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
